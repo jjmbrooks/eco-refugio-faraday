@@ -68,6 +68,15 @@ h1.win{font-size:38px;text-align:center;background:var(--navy);color:#fff;border
 .ticket .blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink)}
 .model{background:var(--okbg);color:var(--ok);padding:10px;border-radius:10px;font-size:16px}
 label{font-size:15px;color:#3b5671}
+.namebox{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.namebox label{font-size:17px;color:var(--navy)}
+#opts button.multi{display:flex;gap:10px;align-items:center}
+#opts button.multi .box{flex:none;width:26px;height:26px;border:2px solid var(--navy);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;background:#fff;color:#fff}
+#opts button.multi.sel .box{background:var(--navy)}
+#opts button.multi.sel{background:#e3edf7}
+#opts button.multi.right .box{background:var(--ok);border-color:var(--ok);color:#fff}
+#opts button.multi.wrong .box{background:var(--bad);border-color:var(--bad)}
+#opts #check{align-self:stretch;margin-top:2px}
 input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--navy);padding:8px 12px;font-size:17px;background:#fff;color:var(--ink)}
 #cardimg{width:100%;border-radius:14px;border:2px solid var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
@@ -92,6 +101,11 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
   </div>
   <p>Pasó el huracán y el Eco-refugio se quedó sin luz. ¿Puede un imán darnos corriente?</p>
   <p class="sub">Jueguen en pareja: decidan juntos antes de tocar. 3 niveles · unos 10 minutos.</p>
+  <div class="namebox">
+    <label for="nombres">Nombre(s)</label>
+    <input type="text" id="nombres" maxlength="32" autocomplete="off" placeholder="Ej. Ana y Luis">
+    <p class="note">Si juegan en pareja, escriban los dos nombres. Solo queda en este celular: no se envía a ningún lado.</p>
+  </div>
   <button class="primary big" id="btn-play" type="button">¡A jugar!</button>
   <p class="note" id="best-start"></p>
 </section>
@@ -123,15 +137,12 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
   </div>
   <div class="hero" style="display:flex;flex-direction:column;gap:10px">
     <h2>Pantalla de logro</h2>
-    <label for="apodo">Apodo de la pareja (opcional)</label>
-    <input type="text" id="apodo" maxlength="16" autocomplete="off" placeholder="Apodo de la pareja (no tu nombre real)">
-    <button class="primary" type="button" id="btn-card">Crear tarjeta de logro</button>
     <img id="cardimg" class="hidden" alt="Tarjeta de logro con el puntaje">
     <div class="row hidden" id="share-row">
-      <button type="button" id="btn-share" class="hidden">Compartir</button>
+      <button type="button" id="btn-share" class="hidden">Compartir por WhatsApp</button>
       <button type="button" id="btn-dl">Descargar imagen</button>
     </div>
-    <p class="note">No se guarda ni se envía nada: la tarjeta se crea en este celular.</p>
+    <p class="note">La tarjeta se crea en este celular: el nombre no se envía a ningún lado.</p>
   </div>
   <button class="big" type="button" id="btn-again">Jugar otra vez</button>
 </section>
@@ -453,11 +464,14 @@ const LEVELS = [
     steps: [
       { type: 'ch', controls: 'coil', prompt: 'Reto: enciendan los 3 focos LED. Pueden cambiar las vueltas y el imán.', before() { sim.maxI = 0; sim.tries2 = 0; },
         check: () => sim.leds[2] >= 1, ok: '¡3 focos! Se necesitó rapidez, más vueltas y un imán fuerte.' },
-      { type: 'q', prompt: '¿Qué tres cosas dan más corriente?',
+      { type: 'multi', prompt: '¿Qué cambios hacen que el foco brille más? Marquen todos los que sirvan y luego toquen «Comprobar».',
         opts: [
-          ['Más rapidez, más vueltas de cable e imán más fuerte', true, '¡Correcto! Rapidez, vueltas e imán fuerte: los tres suman.'],
-          ['Solo un imán más grande', false, 'El tamaño no basta: la rapidez y las vueltas de cable también cuentan.'],
-          ['Dejar el imán más tiempo dentro de la bobina', false, 'Quieto dentro, el campo no cambia: no hay corriente aunque pase mucho tiempo.']] },
+          ['Mover el imán más rápido', true, '¡Sí! Si el imán se mueve más rápido, aparece más corriente.'],
+          ['Usar una bobina con más vueltas de cable', true, '¡Sí! Con más vueltas de cable, aparece más corriente.'],
+          ['Usar un imán más fuerte', true, '¡Sí! Un imán más fuerte, al moverse, da más corriente.'],
+          ['Dejar el imán quieto más tiempo dentro de la bobina', false, 'Quieto dentro, el imán no produce corriente aunque pase mucho tiempo: hace falta movimiento.'],
+          ['Usar un imán más grande y pesado', false, 'El tamaño o el peso no es lo que cuenta: importa qué tan fuerte es el imán, qué tan rápido se mueve y cuántas vueltas tiene la bobina.']],
+        ok: '¡Correcto! Mover el imán más rápido, más vueltas de cable y un imán más fuerte: así el foco brilla más.' },
       { type: 'q', prompt: 'Solo tienen un imán débil. ¿Cómo encienden más el foco?',
         opts: [
           ['Lo movemos más rápido y usamos una bobina con más vueltas', true, '¡Eso! Con imán débil, ganan corriente con rapidez y vueltas.'],
@@ -515,6 +529,7 @@ function renderStep() {
       b.onclick = () => answer(b, right, why); opts.appendChild(b);
     }
   }
+  if (s.type === 'multi') buildMulti(s);
   if (s.controls === 'coil') buildCoilControls();
   if (s.type === 'crank') buildCrankControls();
 }
@@ -530,6 +545,46 @@ function answer(btn, right, why) {
   } else {
     G.tries++; btn.classList.add('wrong'); btn.disabled = true; setFb(why, 'bad'); sBad();
   }
+}
+
+function buildMulti(s) {
+  const opts = $('opts'), ctrls = $('ctrls');
+  for (const [label, right, why] of shuffle(s.opts)) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'multi';
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="box" aria-hidden="true"></span><span></span>';
+    b.lastChild.textContent = label;
+    b._right = right; b._why = why; b._sel = false;
+    b.onclick = () => {
+      if (G.solved || b.disabled) return;
+      b._sel = !b._sel; b.classList.toggle('sel', b._sel); b.setAttribute('aria-pressed', String(b._sel));
+      b.querySelector('.box').textContent = b._sel ? '✓' : '';
+    };
+    opts.appendChild(b);
+  }
+  const c = document.createElement('button'); c.type = 'button'; c.id = 'check'; c.className = 'primary'; c.textContent = 'Comprobar';
+  c.onclick = checkMulti; opts.appendChild(c);
+}
+function checkMulti() {
+  if (G.solved) return;
+  const bs = [...$('opts').children];
+  const sel = bs.filter((b) => b._sel);
+  if (!sel.length) { setFb('Marquen al menos un cambio antes de comprobar.', 'info'); return; }
+  const wrongSel = sel.filter((b) => !b._right);
+  const missed = bs.filter((b) => b._right && !b._sel);
+  if (!wrongSel.length && !missed.length) {
+    G.solved = true;
+    award(G.li === 0 ? (G.tries === 0 ? 100 : 0) : G.tries === 0 ? 100 : G.tries === 1 ? 50 : 0);
+    for (const b of bs) { b.disabled = true; if (b._right) { b.classList.add('right'); b.querySelector('.box').textContent = '✓'; } }
+    $('check').classList.add('hidden');
+    setFb(cur().ok, 'ok'); sOk(); $('btn-next').classList.remove('hidden');
+    return;
+  }
+  G.tries++; sBad();
+  const msgs = [];
+  for (const b of wrongSel) { b.classList.add('wrong'); b.disabled = true; b._sel = false; b.classList.remove('sel'); b.querySelector('.box').textContent = '✗'; msgs.push(b._why); }
+  if (missed.length) msgs.push('Aún hay algún cambio que sí ayuda y no marcaron. Revisen las opciones que quedaron sin marcar.');
+  setFb(msgs.join(' '), 'bad');
 }
 function solveAction(msg) {
   if (G.solved) return; G.solved = true;
@@ -598,6 +653,15 @@ function finish() {
   $('end-best').textContent = `Tu mejor puntaje en este celular: ${best()}`;
   $('model').classList.add('hidden'); $('cardimg').classList.add('hidden'); $('share-row').classList.add('hidden');
   show('screen-end');
+  buildCard();
+}
+async function buildCard() {
+  cardBlob = await makeCard(); if (!cardBlob) return;
+  const img = $('cardimg'); if (img.src) URL.revokeObjectURL(img.src);
+  img.src = URL.createObjectURL(cardBlob); img.classList.remove('hidden'); $('share-row').classList.remove('hidden');
+  const file = new File([cardBlob], 'logro-eco-refugio.png', { type: 'image/png' });
+  const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  $('btn-share').classList.toggle('hidden', !can);
 }
 $('btn-model').onclick = () => $('model').classList.toggle('hidden');
 let cardBlob = null;
@@ -613,9 +677,9 @@ async function makeCard() {
   c.fillStyle = '#1F3A5F'; c.fillRect(0, 0, W, 250);
   c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = F(72); c.fillText('Dínamo del Eco-refugio', W / 2, 120);
   c.font = F(38); c.fillStyle = '#cfe3f5'; c.fillText('Inducción electromagnética · Faraday 1831', W / 2, 190);
-  const nick = ($('apodo').value || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16) || 'Pareja de Faraday';
+  const nick = playerName() || 'Pareja de Faraday';
   c.textAlign = 'center';
-  c.fillStyle = '#3b5671'; c.font = F(40); c.fillText(nick, W / 2, 315);
+  c.fillStyle = '#3b5671'; let ns = 48; c.font = F(ns); while (c.measureText(nick).width > W - 140 && ns > 26) { ns -= 2; c.font = F(ns); } c.fillText(nick, W / 2, 315);
   // mensaje principal, destacado
   c.fillStyle = '#1F3A5F'; c.beginPath(); c.roundRect ? c.roundRect(60, 360, W - 120, 170, 36) : c.rect(60, 360, W - 120, 170); c.fill();
   c.fillStyle = '#f4b63f'; c.font = F(76); c.fillText('¡El Eco-refugio', W / 2, 425);
@@ -638,14 +702,6 @@ async function makeCard() {
   c.fillText(`Puntaje: ${G.score} de ${TOTAL}   ·   Un imán en movimiento produce corriente.`, W / 2, 1305);
   return new Promise((res) => k.toBlob((b) => res(b), 'image/png'));
 }
-$('btn-card').onclick = async () => {
-  cardBlob = await makeCard(); if (!cardBlob) return;
-  const img = $('cardimg'); if (img.src) URL.revokeObjectURL(img.src);
-  img.src = URL.createObjectURL(cardBlob); img.classList.remove('hidden'); $('share-row').classList.remove('hidden');
-  const file = new File([cardBlob], 'logro-eco-refugio.png', { type: 'image/png' });
-  const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
-  $('btn-share').classList.toggle('hidden', !can);
-};
 $('btn-share').onclick = async () => {
   if (!cardBlob) return;
   const file = new File([cardBlob], 'logro-eco-refugio.png', { type: 'image/png' });
@@ -657,7 +713,14 @@ $('btn-dl').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(cardBlob); a.download = 'logro-eco-refugio.png';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 };
+// ---------- nombre(s): solo en este celular ----------
+const NAME_KEY = 'ecoRefugioFaraday.names';
+function cleanName(v) { return String(v || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32); }
+function playerName() { return cleanName($('nombres').value); }
+try { $('nombres').value = cleanName(localStorage.getItem(NAME_KEY)); } catch (e) {}
+$('nombres').addEventListener('change', () => { try { localStorage.setItem(NAME_KEY, playerName()); } catch (e) {} });
 function start() {
+  try { localStorage.setItem(NAME_KEY, playerName()); } catch (e) {}
   G.score = 0; G.lv = [0, 0, 0]; $('hpts').textContent = 'Puntaje 0'; $('hpts').classList.remove('hidden');
   show('screen-game'); resize(); startLevel(0);
 }

@@ -14,12 +14,13 @@ Pasó un huracán por la Costa Grande de Guerrero y el Eco-refugio se quedó sin
 
 Cada respuesta equivocada explica en una frase por qué no es correcta. Al terminar aparecen:
 - el ticket de salida
-- una tarjeta de logro que pueden compartir o descargar; el apodo es opcional
+- al inicio se piden el o los nombres (por ejemplo «Ana y Luis»)
+- al terminar, la tarjeta de logro se genera sola con esos nombres, lista para compartir por WhatsApp o descargar
 
 ## Privacidad
 - Sin registro y sin rastreo.
 - No hace llamadas a internet después de cargar.
-- El apodo solo se usa para dibujar la tarjeta en el celular; no se guarda ni se envía.
+- El nombre solo se usa para dibujar la tarjeta en el celular y se recuerda ahí mismo para la próxima vez (`localStorage`): no se envía a ningún lado.
 - El mejor puntaje se guarda solo en ese celular (`localStorage`).
 
 ## Créditos y origen de los recursos
