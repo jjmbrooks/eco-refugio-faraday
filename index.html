@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231F3A5F%27/%3E%3Crect x=%274%27 y=%2712%27 width=%2712%27 height=%278%27 fill=%27%23d64b3a%27/%3E%3Crect x=%2716%27 y=%2712%27 width=%2712%27 height=%278%27 fill=%27%233d6fb6%27/%3E%3C/svg%3E">
+<meta name="description" content="Juego de inducción electromagnética para Del Átomo al Universo, Prepa 42.">
+<title>Dínamo del Eco-refugio · Inducción electromagnética</title>
+<style>
+@font-face{font-family:"Atkinson";src:url(data:font/woff2;base64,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) format("woff2");font-weight:600;font-display:swap}
+:root{--mint:#E6F6EE;--navy:#1F3A5F;--ink:#16263d;--card:#ffffff;--ok:#1e6b4f;--okbg:#d3f0e1;--bad:#9b2c1f;--badbg:#fde3dc;--copper:#b8662e;--sun:#f4b63f;--line:#b9d9c8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--mint);color:var(--ink);font-family:"Atkinson",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;-webkit-tap-highlight-color:transparent}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:520px;min-height:100%;display:flex;flex-direction:column}
+button,input{font:inherit}
+button{min-height:48px;border-radius:14px;border:2px solid var(--navy);background:var(--card);color:var(--navy);padding:10px 16px;font-size:17px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.primary{background:var(--navy);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.hidden{display:none!important}
+header#top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--navy);color:#fff;min-height:56px}
+header#top .lvl{font-size:16px}
+header#top .pts{font-size:16px;background:rgba(255,255,255,.14);padding:6px 10px;border-radius:10px}
+header#top button{min-height:44px;min-width:44px;padding:6px 10px;font-size:15px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.screen{flex:1;display:flex;flex-direction:column}
+#screen-start,#screen-end{padding:20px 18px 28px;gap:14px}
+h1{font-size:32px;line-height:1.1;margin:6px 0 0;color:var(--navy)}
+h2{font-size:22px;margin:0;color:var(--navy)}
+p{font-size:17px;line-height:1.4;margin:0}
+.sub{font-size:15px;color:#3b5671}
+.hero{background:var(--card);border-radius:18px;padding:14px;border:2px solid var(--line)}
+.hero svg{width:100%;height:auto;display:block}
+.big{font-size:20px;min-height:56px}
+#stage{position:relative;width:100%;height:46vh;min-height:300px;max-height:420px;background:#cfeedd}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+#panel{padding:12px 14px 20px;display:flex;flex-direction:column;gap:10px}
+#ltitle{font-size:15px;color:#3b5671;text-transform:uppercase;letter-spacing:.04em}
+#prompt{font-size:19px;color:var(--navy)}
+#opts{display:flex;flex-direction:column;gap:8px}
+#opts button{text-align:left;font-size:17px;line-height:1.25}
+#opts button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}
+#opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+#fb{font-size:17px;padding:10px 12px;border-radius:12px;line-height:1.35}
+#fb.ok{background:var(--okbg);color:var(--ok)}
+#fb.bad{background:var(--badbg);color:var(--bad)}
+#fb.info{background:#fff;color:var(--navy);border:2px solid var(--line)}
+#fb:empty{display:none}
+#ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ctrls .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#ctrls .lab{font-size:15px;color:#3b5671;min-width:64px}
+#ctrls button.on{background:var(--navy);color:#fff}
+#ctrls button.chip{min-width:60px;padding:8px 12px}
+#gira{flex:1;font-size:22px;min-height:64px}
+.stars{display:flex;flex-direction:column;gap:6px}
+.starrow{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px}
+.starrow svg{width:26px;height:26px}
+.score{font-family:system-ui,Roboto,sans-serif;font-size:40px;color:var(--navy);line-height:1}
+.ticket{background:#fff8e1;border:2px dashed #c79a2b;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ticket .blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink)}
+.model{background:var(--okbg);color:var(--ok);padding:10px;border-radius:10px;font-size:16px}
+label{font-size:15px;color:#3b5671}
+input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--navy);padding:8px 12px;font-size:17px;background:#fff;color:var(--ink)}
+#cardimg{width:100%;border-radius:14px;border:2px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
+.note{font-size:14px;color:#3b5671}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:17px;z-index:5;max-width:90vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="top">
+  <span class="lvl" id="hlvl">Eco-refugio</span>
+  <span class="pts hidden" id="hpts" aria-live="polite">Puntaje 0</span>
+  <button id="snd" type="button" aria-pressed="true">Sonido: sí</button>
+</header>
+
+<section class="screen" id="screen-start">
+  <h1>Dínamo del Eco-refugio</h1>
+  <p class="sub">Costa Grande de Guerrero · Del Átomo al Universo</p>
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 320 120"><rect width="320" height="120" rx="12" fill="#1F3A5F"/><circle cx="270" cy="30" r="14" fill="#f4b63f" opacity=".25"/><circle cx="270" cy="30" r="7" fill="#f4b63f"/><path d="M40 96 L70 62 L100 96 Z" fill="#c8a265"/><rect x="50" y="84" width="40" height="22" fill="#e9d3a7"/><rect x="63" y="90" width="12" height="16" fill="#f4b63f"/><g stroke="#b8662e" stroke-width="4" fill="none"><ellipse cx="160" cy="82" rx="7" ry="18"/><ellipse cx="172" cy="82" rx="7" ry="18"/><ellipse cx="184" cy="82" rx="7" ry="18"/><ellipse cx="196" cy="82" rx="7" ry="18"/></g><rect x="206" y="74" width="30" height="16" fill="#d64b3a"/><rect x="236" y="74" width="30" height="16" fill="#3d6fb6"/><text x="214" y="87" font-size="12" fill="#fff" font-family="sans-serif">N</text><text x="244" y="87" font-size="12" fill="#fff" font-family="sans-serif">S</text><path d="M118 82 h20" stroke="#fff" stroke-width="3"/><path d="M270 82 h22" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/></svg>
+  </div>
+  <p>Pasó el huracán y el Eco-refugio se quedó sin luz. ¿Puede un imán darnos corriente?</p>
+  <p class="sub">Jueguen en pareja: decidan juntos antes de tocar. 3 niveles · unos 10 minutos.</p>
+  <button class="primary big" id="btn-play" type="button">¡A jugar!</button>
+  <p class="note" id="best-start"></p>
+</section>
+
+<section class="screen hidden" id="screen-game">
+  <div id="stage"><canvas id="cv" aria-label="Escena del experimento"></canvas></div>
+  <div id="panel">
+    <div id="ltitle"></div>
+    <p id="prompt"></p>
+    <div id="ctrls"></div>
+    <div id="opts"></div>
+    <p id="fb" aria-live="polite"></p>
+    <button class="primary big hidden" id="btn-next" type="button">Siguiente</button>
+  </div>
+</section>
+
+<section class="screen hidden" id="screen-end">
+  <h1>¡El Eco-refugio tiene luz!</h1>
+  <div><span class="score" id="end-score"></span> <span class="sub" id="end-max"></span></div>
+  <div class="stars" id="end-stars"></div>
+  <p class="note" id="end-best"></p>
+  <div class="ticket">
+    <h2>Ticket de salida</h2>
+    <p class="note">Escríbanlo en el cuaderno con sus palabras.</p>
+    <p>«Un imán produce corriente en una bobina solo cuando <span class="blank">&nbsp;</span>. El dínamo de una bicicleta funciona porque <span class="blank">&nbsp;</span>.»</p>
+    <button type="button" id="btn-model">Ver respuesta modelo</button>
+    <p class="model hidden" id="model">«…cuando se mueve. El dínamo funciona porque, al pedalear, un imán gira dentro de una bobina y aparece corriente.»</p>
+    <p><b>Para el 7 de enero:</b> ¿Cómo harías un generador para el Eco-refugio?</p>
+  </div>
+  <div class="hero" style="display:flex;flex-direction:column;gap:10px">
+    <h2>Pantalla de logro</h2>
+    <label for="apodo">Apodo de la pareja (opcional)</label>
+    <input type="text" id="apodo" maxlength="16" autocomplete="off" placeholder="Apodo de la pareja (no tu nombre real)">
+    <button class="primary" type="button" id="btn-card">Crear tarjeta de logro</button>
+    <img id="cardimg" class="hidden" alt="Tarjeta de logro con el puntaje">
+    <div class="row hidden" id="share-row">
+      <button type="button" id="btn-share" class="hidden">Compartir</button>
+      <button type="button" id="btn-dl">Descargar imagen</button>
+    </div>
+    <p class="note">No se guarda ni se envía nada: la tarjeta se crea en este celular.</p>
+  </div>
+  <button class="big" type="button" id="btn-again">Jugar otra vez</button>
+</section>
+</div>
+<div id="toast" class="hidden" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BEST_KEY = 'ecoRefugioFaraday.best';
+const C = { mint:'#E6F6EE', navy:'#1F3A5F', copper:'#b8662e', red:'#d64b3a', blue:'#3d6fb6', sun:'#f4b63f', ink:'#16263d', grass:'#cfeedd' };
+
+// ---------- sonido (Web Audio, sin archivos) ----------
+let sound = true, actx = null;
+function beep(freqs, dur = 0.12, type = 'sine', vol = 0.08) {
+  if (!sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    let t = actx.currentTime;
+    for (const f of freqs) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.value = vol;
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur); t += dur * 0.9;
+    }
+  } catch (e) { /* sin audio */ }
+}
+const sOk = () => beep([660, 880], 0.12), sBad = () => beep([220, 180], 0.14, 'triangle'), sTick = () => beep([520], 0.05, 'square', 0.03);
+$('snd').onclick = () => { sound = !sound; $('snd').textContent = 'Sonido: ' + (sound ? 'sí' : 'no'); $('snd').setAttribute('aria-pressed', String(sound)); };
+
+function toast(msg, ms = 1800) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), ms);
+}
+function best() { try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; } }
+function saveBest(v) { try { if (v > best()) localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
+
+// ---------- simulación cualitativa ----------
+// La corriente depende de qué tan rápido cambia cuánto imán hay dentro de la bobina
+// (rapidez), del número de vueltas y de la fuerza del imán. Quieto = cero.
+const TURNS = { 10: 0.25, 50: 0.6, 100: 1 };
+const STRENGTH = { debil: 0.45, fuerte: 1 };
+const LED_THR = [0.08, 0.38, 0.7];
+const sim = {
+  scene: 'coil', w: 360, h: 360, cover: false, locked: false,
+  mx: 0, F: 0, Fprev: 0, I: 0, needle: 0, nv: 0, leds: [0, 0, 0], peakRight: 0, peakLeft: 0, maxI: 0,
+  turns: 50, strength: 'fuerte', showLeds: false, dragging: false, hint: false,
+  // nivel 3
+  theta: 0, omega: 0, crankDrag: false, lastAng: 0, bright: 0, lit: 0, time: 0, running: false, failed: false, done3: false, rain: []
+};
+function geom() {
+  const w = sim.w, h = sim.h;
+  return { x0: 0.07 * w, x1: 0.5 * w, cy: 0.72 * h, r: Math.min(0.12 * h, 0.1 * w), L: 0.36 * w, mh: Math.max(26, 0.085 * h),
+    restX: 0.6 * w, dx: 0.76 * w, dy: 0.25 * h, dr: Math.min(0.15 * w, 0.14 * h) };
+}
+function placeMagnet(inside) {
+  const g = geom();
+  sim.mx = inside ? g.x0 + 0.01 * sim.w : g.restX;
+  sim.F = sim.Fprev = insertion(); sim.I = 0; sim.hist = [];
+}
+function insertion() { const g = geom(); return Math.max(0, Math.min(1, (g.x1 - sim.mx) / (g.x1 - g.x0))); }
+function currentNow(dt) {
+  sim.F = insertion();
+  // Rapidez medida en una ventana corta (~100 ms) para que no dependa de cada cuadro.
+  const now = performance.now(), hist = sim.hist || (sim.hist = []);
+  hist.push([now, sim.F]); while (hist.length > 2 && now - hist[0][0] > 100) hist.shift();
+  const span = (now - hist[0][0]) / 1000;
+  const rate = span > 0.02 ? (sim.F - hist[0][1]) / span : 0; sim.Fprev = sim.F;
+  const speed = Math.max(-1, Math.min(1, rate / 4));            // rapidez (normalizada)
+  const raw = speed * TURNS[sim.turns] * STRENGTH[sim.strength]; // + al entrar, − al salir
+  sim.I += (raw - sim.I) * Math.min(1, dt * 14);
+  if (Math.abs(sim.I) < 0.004) sim.I = 0;
+}
+function stepCoil(dt) {
+  currentNow(dt);
+  const target = Math.max(-1, Math.min(1, sim.I * 1.5));
+  if (RM) sim.needle = target;
+  else { sim.nv += ((target - sim.needle) * 120 - sim.nv * 14) * dt; sim.needle += sim.nv * dt; }
+  const a = Math.abs(sim.I);
+  sim.maxI = Math.max(sim.maxI, a);
+  if (sim.needle > sim.peakRight) sim.peakRight = sim.needle;
+  if (-sim.needle > sim.peakLeft) sim.peakLeft = -sim.needle;
+  for (let k = 0; k < 3; k++) {
+    const on = a >= LED_THR[k] ? 1 : 0;
+    if (on && sim.leds[k] < 0.5) { if (sim.showLeds) sTick(); }
+    sim.leds[k] = on ? 1 : Math.max(0, sim.leds[k] - dt * 3);
+  }
+}
+function stepCrank(dt) {
+  // Sin esfuerzo no hay corriente: el giro siempre se frena; un dedo quieto no gira nada.
+  const idle = sim.crankDrag && performance.now() - sim.lastT > 90;
+  sim.omega *= Math.exp(-(idle ? 8 : 2.2) * dt);
+  if (Math.abs(sim.omega) < 0.05) sim.omega = 0;
+  sim.theta += sim.omega * dt;
+  sim.bright = Math.min(1, Math.abs(sim.omega) / 8);
+  if (sim.running) {
+    sim.time += dt;
+    if (sim.bright >= 0.45) sim.lit += dt;
+    if (sim.lit >= 10) { sim.running = false; sim.done3 = true; }
+    else if (sim.time >= 30) { sim.running = false; sim.failed = true; }
+  }
+}
+
+// ---------- dibujo ----------
+const cv = $('cv'), ctx = cv.getContext('2d');
+function resize() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const wasW = sim.w; sim.w = r.width || 360; sim.h = r.height || 360;
+  cv.width = Math.round(sim.w * dpr); cv.height = Math.round(sim.h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (wasW && wasW !== sim.w) sim.mx = sim.mx * sim.w / wasW;
+  sim.Fprev = insertion();
+  if (!sim.rain.length) for (let i = 0; i < 50; i++) sim.rain.push([Math.random(), Math.random(), 0.6 + Math.random() * 0.6]);
+}
+window.addEventListener('resize', resize);
+function txt(s, x, y, size = 15, color = C.navy, align = 'center', weight = 600) {
+  ctx.font = `${weight} ${size}px Atkinson, system-ui, sans-serif`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function drawBulb(x, y, s, b) {
+  if (b > 0) { const gr = ctx.createRadialGradient(x, y, 2, x, y, s * 2.4); gr.addColorStop(0, `rgba(255,214,90,${0.75 * b})`); gr.addColorStop(1, 'rgba(255,214,90,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, s * 2.4, 0, 7); ctx.fill(); }
+  ctx.fillStyle = b > 0.05 ? `rgb(${255},${200 + 40 * b | 0},${80 + 60 * b | 0})` : '#e9eef0';
+  ctx.strokeStyle = C.navy; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#8a97a3'; ctx.fillRect(x - s * 0.5, y + s * 0.85, s, s * 0.6);
+}
+function drawCoilScene() {
+  const g = geom(), w = sim.w, h = sim.h;
+  ctx.fillStyle = C.grass; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#bfe3cf'; ctx.fillRect(0, g.cy + g.r + 8, w, h);
+  // cables bobina -> detector (largo, ~1 m)
+  ctx.strokeStyle = C.copper; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(g.x0 + 6, g.cy - g.r); ctx.lineTo(g.x0 + 6, g.dy + g.dr + 34); ctx.lineTo(g.dx - 14, g.dy + g.dr + 34); ctx.lineTo(g.dx - 14, g.dy + g.dr * 0.4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(g.x1 - 6, g.cy - g.r); ctx.lineTo(g.x1 - 6, g.dy + g.dr + 46); ctx.lineTo(g.dx + 14, g.dy + g.dr + 46); ctx.lineTo(g.dx + 14, g.dy + g.dr * 0.4); ctx.stroke();
+  txt('≈ 1 m de cable', (g.x0 + g.x1) / 2, g.dy + g.dr + 20, 14, '#3b5671');
+  // focos LED (nivel 2)
+  if (sim.showLeds) {
+    for (let k = 0; k < 3; k++) drawBulb(0.12 * w + k * 0.13 * w, 0.13 * h, Math.max(12, 0.035 * w), sim.leds[k]);
+    txt('Focos LED', 0.25 * w, 0.13 * h + 34, 14);
+  }
+  // detector: brújula con vueltas de cable
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = C.navy; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g.dx, g.dy, g.dr, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#9bb0c4'; ctx.lineWidth = 2;
+  for (let k = -3; k <= 3; k++) { const a = -Math.PI / 2 + k * 0.32; ctx.beginPath(); ctx.moveTo(g.dx + Math.cos(a) * g.dr * 0.78, g.dy + Math.sin(a) * g.dr * 0.78); ctx.lineTo(g.dx + Math.cos(a) * g.dr * 0.92, g.dy + Math.sin(a) * g.dr * 0.92); ctx.stroke(); }
+  const ang = sim.needle * 1.1;
+  ctx.save(); ctx.translate(g.dx, g.dy); ctx.rotate(ang);
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.moveTo(0, -g.dr * 0.8); ctx.lineTo(6, 0); ctx.lineTo(-6, 0); ctx.fill();
+  ctx.fillStyle = '#7d8b99'; ctx.beginPath(); ctx.moveTo(0, g.dr * 0.55); ctx.lineTo(6, 0); ctx.lineTo(-6, 0); ctx.fill();
+  ctx.restore(); ctx.fillStyle = C.navy; ctx.beginPath(); ctx.arc(g.dx, g.dy, 4, 0, 7); ctx.fill();
+  ctx.strokeStyle = C.copper; ctx.lineWidth = 3;
+  for (let k = 0; k < 4; k++) { const yy = g.dy - g.dr * 0.15 + k * 6; ctx.beginPath(); ctx.moveTo(g.dx - g.dr - 6, yy); ctx.lineTo(g.dx + g.dr + 6, yy); ctx.stroke(); }
+  txt('Detector', g.dx, g.dy - g.dr - 14, 15);
+  const lab = sim.needle > 0.15 ? 'derecha' : sim.needle < -0.15 ? 'izquierda' : 'centro';
+  ctx.fillStyle = C.grass; ctx.fillRect(g.dx - 62, g.dy + g.dr + 6, 124, 20); txt('Aguja: ' + lab, g.dx, g.dy + g.dr + 16, 14, '#3b5671');
+  if (sim.cover) {
+    ctx.fillStyle = 'rgba(31,58,95,.93)'; ctx.beginPath(); ctx.arc(g.dx, g.dy, g.dr + 10, 0, 7); ctx.fill();
+    txt('¿?', g.dx, g.dy - 6, 34, '#fff'); txt('Predigan', g.dx, g.dy + 22, 14, '#fff');
+  }
+  // bobina (vueltas)
+  const loops = { 10: 6, 50: 12, 100: 20 }[sim.turns];
+  ctx.fillStyle = 'rgba(184,102,46,.12)'; ctx.fillRect(g.x0, g.cy - g.r, g.x1 - g.x0, g.r * 2);
+  // imán (detrás de la mitad trasera de las vueltas)
+  const mw = g.L, mh = g.mh, my = g.cy - mh / 2, half = mw / 2;
+  const back = () => { ctx.strokeStyle = '#8f4c20'; ctx.lineWidth = 2.5; for (let k = 0; k < loops; k++) { const x = g.x0 + (k + 0.5) * (g.x1 - g.x0) / loops; ctx.beginPath(); ctx.ellipse(x, g.cy, 6, g.r, 0, Math.PI / 2, Math.PI * 1.5); ctx.stroke(); } };
+  const front = () => { ctx.strokeStyle = C.copper; ctx.lineWidth = 3; for (let k = 0; k < loops; k++) { const x = g.x0 + (k + 0.5) * (g.x1 - g.x0) / loops; ctx.beginPath(); ctx.ellipse(x, g.cy, 6, g.r, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke(); } };
+  back();
+  const strong = sim.strength === 'fuerte';
+  ctx.fillStyle = strong ? C.red : '#e39488'; rrect(sim.mx, my, half, mh, 6); ctx.fill();
+  ctx.fillStyle = strong ? C.blue : '#93acd2'; rrect(sim.mx + half, my, half, mh, 6); ctx.fill();
+  txt('N', sim.mx + half / 2, g.cy, 17, '#fff'); txt('S', sim.mx + half * 1.5, g.cy, 17, '#fff');
+  front();
+  txt(`Bobina · ${sim.turns} vueltas`, (g.x0 + g.x1) / 2, g.cy + g.r + 20, 14);
+  txt(strong ? 'Imán fuerte' : 'Imán débil', Math.max(sim.mx + half, g.x1 + 50), g.cy - g.r - 14, 14);
+  if (sim.hint && !sim.locked) {
+    const p = RM ? 0 : Math.sin(performance.now() / 260) * 8;
+    ctx.fillStyle = C.navy; ctx.beginPath(); const ax = sim.mx - 10 + p, ay = g.cy + mh;
+    ctx.moveTo(ax, ay + 8); ctx.lineTo(ax + 18, ay); ctx.lineTo(ax + 18, ay + 16); ctx.fill();
+    txt('Arrastra el imán', sim.mx + half, g.cy + mh + 26, 15);
+  }
+}
+function drawRefuge() {
+  const w = sim.w, h = sim.h, b = sim.bright;
+  const sky = ctx.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#13243b'); sky.addColorStop(1, '#27476d');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(200,225,255,.35)'; ctx.lineWidth = 1.5;
+  const t = performance.now() / 1000;
+  for (const [rx, ry, sp] of sim.rain) { const y = RM ? ry * h : ((ry + t * sp) % 1) * h, x = rx * w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 12); ctx.stroke(); }
+  ctx.fillStyle = '#1d5a45'; ctx.fillRect(0, 0.8 * h, w, h);
+  // palmera
+  ctx.strokeStyle = '#6b4b2b'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0.08 * w, 0.8 * h); ctx.quadraticCurveTo(0.12 * w, 0.55 * h, 0.07 * w, 0.4 * h); ctx.stroke();
+  ctx.strokeStyle = '#2f8a5f'; ctx.lineWidth = 5; for (let k = 0; k < 5; k++) { const a = -2.6 + k * 0.55; ctx.beginPath(); ctx.moveTo(0.07 * w, 0.4 * h); ctx.lineTo(0.07 * w + Math.cos(a) * 34, 0.4 * h + Math.sin(a) * 22 + 10); ctx.stroke(); }
+  // Eco-refugio
+  const hx = 0.2 * w, hy = 0.5 * h, hw = 0.38 * w, hh = 0.3 * h;
+  if (b > 0) { const gr = ctx.createRadialGradient(hx + hw / 2, hy + hh * 0.6, 4, hx + hw / 2, hy + hh * 0.6, hw); gr.addColorStop(0, `rgba(255,214,90,${0.55 * b})`); gr.addColorStop(1, 'rgba(255,214,90,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h); }
+  ctx.fillStyle = '#e9d3a7'; ctx.fillRect(hx, hy, hw, hh);
+  ctx.fillStyle = '#c8a265'; ctx.beginPath(); ctx.moveTo(hx - 14, hy + 4); ctx.lineTo(hx + hw / 2, hy - 0.16 * h); ctx.lineTo(hx + hw + 14, hy + 4); ctx.fill();
+  const lit = b >= 0.45;
+  ctx.fillStyle = lit ? `rgb(255,${190 + 50 * b | 0},90)` : '#2a3b52';
+  ctx.fillRect(hx + hw * 0.12, hy + hh * 0.22, hw * 0.28, hh * 0.32); ctx.fillRect(hx + hw * 0.6, hy + hh * 0.22, hw * 0.28, hh * 0.32);
+  ctx.fillStyle = '#7a5531'; ctx.fillRect(hx + hw * 0.42, hy + hh * 0.45, hw * 0.16, hh * 0.55);
+  txt('Eco-refugio', hx + hw / 2, hy + hh + 16, 15, '#fff');
+  txt(lit ? 'Foco LED: encendido' : 'Foco LED: apagado', hx + hw / 2, hy - 0.2 * h, 15, lit ? C.sun : '#c9d6e3');
+  // generador con manivela
+  const g = crankGeom();
+  ctx.strokeStyle = C.copper; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(g.cx - g.R, g.cy); ctx.lineTo(hx + hw, g.cy); ctx.lineTo(hx + hw, hy + hh * 0.6); ctx.stroke();
+  ctx.fillStyle = '#dfe9f2'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = C.copper; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R * 0.62, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R * 0.55, 0, 7); ctx.stroke();
+  ctx.save(); ctx.translate(g.cx, g.cy); ctx.rotate(sim.theta);
+  ctx.fillStyle = C.red; ctx.fillRect(-g.R * 0.45, -7, g.R * 0.45, 14); ctx.fillStyle = C.blue; ctx.fillRect(0, -7, g.R * 0.45, 14);
+  ctx.strokeStyle = C.navy; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(g.R * 0.95, 0); ctx.stroke();
+  ctx.fillStyle = C.sun; ctx.beginPath(); ctx.arc(g.R * 0.95, 0, 11, 0, 7); ctx.fill();
+  ctx.restore();
+  txt('Generador', g.cx, g.cy + g.R + 16, 15, '#fff');
+  // barras
+  const bx = 12, by = 12, bw = w - 24;
+  ctx.fillStyle = 'rgba(255,255,255,.15)'; rrect(bx, by, bw, 22, 8); ctx.fill();
+  ctx.fillStyle = C.sun; rrect(bx, by, bw * Math.min(1, sim.lit / 10), 22, 8); ctx.fill();
+  txt(`Luz: ${Math.min(10, sim.lit).toFixed(1)} de 10 s`, w / 2, by + 11, 14, '#16263d');
+  ctx.fillStyle = 'rgba(255,255,255,.15)'; rrect(bx, by + 28, bw, 16, 6); ctx.fill();
+  ctx.fillStyle = '#7fd1a8'; rrect(bx, by + 28, bw * b, 16, 6); ctx.fill();
+  txt('Tu esfuerzo', bx + 8, by + 36, 14, '#fff', 'left');
+  if (sim.running || sim.failed) txt(`Tiempo: ${Math.max(0, 30 - sim.time).toFixed(0)} s`, w - 18, by + 36, 14, '#fff', 'right');
+}
+function crankGeom() { const w = sim.w, h = sim.h; return { cx: 0.78 * w, cy: 0.66 * h, R: Math.min(0.15 * w, 0.17 * h) }; }
+
+// ---------- entrada táctil ----------
+let dragOff = 0;
+cv.addEventListener('pointerdown', (e) => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if (sim.scene === 'coil') {
+    if (sim.locked) { toast('Primero elijan su predicción abajo.'); return; }
+    const g = geom();
+    if (y > g.cy - g.r * 1.8 && y < g.cy + g.r * 2.2) { sim.dragging = true; dragOff = x - sim.mx; cv.setPointerCapture(e.pointerId); sim.hint = false; }
+  } else {
+    const g = crankGeom();
+    if (Math.hypot(x - g.cx, y - g.cy) < g.R * 1.6) { sim.crankDrag = true; sim.lastAng = Math.atan2(y - g.cy, x - g.cx); sim.lastT = performance.now(); cv.setPointerCapture(e.pointerId); startCrank(); }
+  }
+});
+cv.addEventListener('pointermove', (e) => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if (sim.dragging) { const g = geom(); sim.mx = Math.max(g.x0 + 0.01 * sim.w, Math.min(sim.w - g.L * 0.5, x - dragOff)); }
+  if (sim.crankDrag) {
+    const g = crankGeom(), a = Math.atan2(y - g.cy, x - g.cx), now = performance.now();
+    let d = a - sim.lastAng; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+    const dt = Math.max(0.008, (now - sim.lastT) / 1000);
+    sim.omega += (Math.max(-16, Math.min(16, d / dt)) - sim.omega) * Math.min(1, dt * 10);
+    sim.lastAng = a; sim.lastT = now;
+  }
+});
+const endDrag = () => { sim.dragging = false; sim.crankDrag = false; };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+function startCrank() { if (!sim.running && !sim.done3 && !sim.failed && cur().type === 'crank') { sim.running = true; } }
+
+// ---------- niveles ----------
+const LEVELS = [
+  { name: 'Nivel 1 · La aguja detective', scene: 'coil', setup() { sim.turns = 50; sim.strength = 'fuerte'; sim.showLeds = false; placeMagnet(false); },
+    steps: [
+      { type: 'do', prompt: 'Arrastra el imán dentro de la bobina y mira la aguja del detector.', hint: true,
+        check: () => sim.F > 0.6 && sim.maxI > 0.15, ok: '¡La aguja se movió! Al entrar el imán, apareció corriente en la bobina.' },
+      { type: 'q', cover: true, prompt: 'Ahora el imán se queda QUIETO dentro de la bobina. ¿Qué hace la aguja?', before() { placeMagnet(true); },
+        opts: [
+          ['Regresa al centro: no hay corriente', true, '¡Exacto! Quieto, el campo dentro de la bobina no cambia: no hay corriente. Compruébenlo.'],
+          ['Se queda inclinada mientras el imán esté adentro', false, 'Quieto no: el campo no cambia, no hay corriente y la aguja vuelve al centro.'],
+          ['Se mueve más, porque el imán tiene electricidad', false, 'El imán no guarda corriente: lo que la produce es su movimiento.']] },
+      { type: 'q', cover: true, prompt: 'Al ENTRAR, la aguja se fue a la derecha. ¿Hacia dónde irá al SALIR el imán?', before() { placeMagnet(true); },
+        opts: [
+          ['A la izquierda: la corriente cambia de sentido', true, '¡Sí! Al salir, la corriente va al revés. Sáquenlo y compruébenlo.'],
+          ['A la derecha otra vez', false, 'Al salir, el campo cambia al revés: la corriente va en sentido contrario y la aguja, al otro lado.'],
+          ['No se mueve: solo hay corriente al entrar', false, 'Al salir también cambia el campo dentro de la bobina, así que también hay corriente.']] },
+      { type: 'ch', prompt: 'Reto: hagan que la aguja vaya a la DERECHA y después a la IZQUIERDA.', before() { sim.peakRight = 0; sim.peakLeft = 0; sim.seq = 0; },
+        check: () => { if (sim.seq === 0 && sim.peakRight > 0.35) { sim.seq = 1; sim.peakLeft = 0; toast('¡Derecha! Ahora a la izquierda.'); } return sim.seq === 1 && sim.peakLeft > 0.35; },
+        ok: '¡Reto logrado! Entrar: corriente hacia un lado. Salir: corriente hacia el otro.' },
+      { type: 'q', prompt: 'El detector está a 1 m del imán. ¿Por qué se mueve su aguja?',
+        opts: [
+          ['Porque le llega corriente por el cable desde la bobina', true, '¡Bien! La corriente inducida viaja por el cable; alrededor del cable hay campo magnético y mueve la aguja.'],
+          ['Porque el imán la jala desde lejos', false, 'A 1 m el imán no la mueve; además, quieto no pasa nada. Lo que llega es la corriente por el cable.'],
+          ['Porque la bobina guarda electricidad', false, 'La bobina no guarda nada: solo hay corriente mientras el imán se mueve.']] }
+    ] },
+  { name: 'Nivel 2 · Más corriente', scene: 'coil', setup() { sim.turns = 10; sim.strength = 'debil'; sim.showLeds = true; placeMagnet(false); sim.leds = [0, 0, 0]; },
+    steps: [
+      { type: 'ch', controls: 'coil', prompt: 'Reto: enciendan los 3 focos LED. Pueden cambiar las vueltas y el imán.', before() { sim.maxI = 0; sim.tries2 = 0; },
+        check: () => sim.leds[2] >= 1, ok: '¡3 focos! Se necesitó rapidez, más vueltas y un imán fuerte.' },
+      { type: 'q', prompt: '¿Qué tres cosas dan más corriente?',
+        opts: [
+          ['Más rapidez, más vueltas de cable e imán más fuerte', true, '¡Correcto! Rapidez, vueltas e imán fuerte: los tres suman.'],
+          ['Solo un imán más grande', false, 'El tamaño no basta: la rapidez y las vueltas de cable también cuentan.'],
+          ['Dejar el imán más tiempo dentro de la bobina', false, 'Quieto dentro, el campo no cambia: no hay corriente aunque pase mucho tiempo.']] },
+      { type: 'q', prompt: 'Solo tienen un imán débil. ¿Cómo encienden más el foco?',
+        opts: [
+          ['Lo movemos más rápido y usamos una bobina con más vueltas', true, '¡Eso! Con imán débil, ganan corriente con rapidez y vueltas.'],
+          ['Pegamos el imán a la brújula del detector', false, 'Acercar el imán a la brújula no produce corriente en la bobina: el foco no enciende así.'],
+          ['Lo dejamos quieto dentro de una bobina más grande', false, 'Quieto no hay corriente, aunque la bobina sea grande: hace falta movimiento.']] }
+    ] },
+  { name: 'Nivel 3 · Apagón en el Eco-refugio', scene: 'refuge', setup() { sim.omega = 0; sim.theta = 0; sim.lit = 0; sim.time = 0; sim.running = false; sim.failed = false; sim.done3 = false; },
+    steps: [
+      { type: 'crank', prompt: '¡Apagón tras el huracán! Giren la manivela (con el dedo o con el botón) y mantengan la luz 10 segundos.',
+        ok: '¡Eco-refugio encendido! Ahora suelten la manivela y miren el foco.' },
+      { type: 'q', prompt: 'Dejas de pedalear tu bici. ¿Qué pasa con el foco del dínamo?',
+        opts: [
+          ['Se apaga: sin movimiento no hay corriente', true, '¡Así es! El dínamo solo da corriente mientras el imán gira dentro de la bobina.'],
+          ['Sigue encendido un buen rato: el imán guarda energía', false, 'El imán no guarda corriente: en cuanto deja de girar, la corriente se acaba.'],
+          ['Brilla más porque el dínamo descansa', false, 'Más brillo necesita más rapidez, no menos: quieto no hay corriente.']] },
+      { type: 'q', prompt: '¿De dónde sale la energía que enciende el Eco-refugio?',
+        opts: [
+          ['Del esfuerzo de girar la manivela (o del agua o del viento)', true, '¡Correcto! No hay energía gratis: la corriente sale del esfuerzo de mover el imán.'],
+          ['Del imán, que nunca se gasta', false, 'No hay energía gratis: el imán solo ayuda a convertir tu movimiento en corriente.'],
+          ['Del cobre de la bobina', false, 'El cobre solo conduce la corriente; la energía viene de mover el imán.']] },
+      { type: 'q', prompt: '¿Qué descubrió Faraday en 1831?',
+        opts: [
+          ['Que un imán en movimiento produce corriente', true, '¡Sí! Faraday: movimiento → corriente. Se llama inducción electromagnética.'],
+          ['Que una corriente produce magnetismo', false, 'Eso fue Oersted (1820): corriente → magnetismo. Faraday descubrió lo contrario.'],
+          ['Que los imanes guardan electricidad', false, 'Los imanes no guardan corriente; Faraday vio que la produce su movimiento.']] }
+    ] }
+];
+const MAXPTS = LEVELS.map((L) => L.steps.filter((st) => st.type !== 'do').length * 100);
+const G = { li: 0, si: 0, score: 0, lv: [0, 0, 0], tries: 0, solved: false };
+const cur = () => LEVELS[G.li].steps[G.si];
+window.__game = G; window.__sim = sim;
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function setFb(msg, cls) { const f = $('fb'); f.textContent = msg; f.className = cls || ''; }
+function award(pts) { G.score += pts; G.lv[G.li] += pts; $('hpts').textContent = 'Puntaje ' + G.score; }
+function show(id) { for (const s of ['screen-start', 'screen-game', 'screen-end']) $(s).classList.toggle('hidden', s !== id); window.scrollTo(0, 0); }
+
+function startLevel(li) {
+  G.li = li; G.si = 0; const L = LEVELS[li];
+  sim.scene = L.scene; L.setup();
+  $('hlvl').textContent = `Nivel ${li + 1} de 3`;
+  $('ltitle').textContent = L.name;
+  renderStep();
+}
+function renderStep() {
+  const s = cur(); G.tries = 0; G.solved = false;
+  sim.cover = !!s.cover; sim.locked = !!s.cover; sim.hint = !!s.hint;
+  if (s.before) s.before();
+  $('prompt').textContent = s.prompt; setFb(''); $('btn-next').classList.add('hidden');
+  const opts = $('opts'); opts.innerHTML = '';
+  const ctrls = $('ctrls'); ctrls.innerHTML = '';
+  if (s.type === 'q') {
+    for (const [label, right, why] of shuffle(s.opts)) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.onclick = () => answer(b, right, why); opts.appendChild(b);
+    }
+  }
+  if (s.controls === 'coil') buildCoilControls();
+  if (s.type === 'crank') buildCrankControls();
+}
+function answer(btn, right, why) {
+  if (G.solved) return;
+  if (right) {
+    G.solved = true; award(G.tries === 0 ? 100 : G.tries === 1 ? 50 : 0);
+    btn.classList.add('right'); for (const b of $('opts').children) b.disabled = true; btn.disabled = false;
+    setFb(why, 'ok'); sOk(); sim.cover = false; sim.locked = false; $('btn-next').classList.remove('hidden');
+  } else {
+    G.tries++; btn.classList.add('wrong'); btn.disabled = true; setFb(why, 'bad'); sBad();
+  }
+}
+function solveAction(msg) {
+  if (G.solved) return; G.solved = true;
+  if (cur().type !== 'do') award(G.tries === 0 ? 100 : 50);
+  setFb(msg, 'ok'); sOk(); $('btn-next').classList.remove('hidden');
+}
+function buildCoilControls() {
+  const ctrls = $('ctrls');
+  const mk = (lab, items, key) => {
+    const grp = document.createElement('div'); grp.className = 'grp';
+    const l = document.createElement('span'); l.className = 'lab'; l.textContent = lab; grp.appendChild(l);
+    for (const [val, text] of items) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = text; b.dataset.key = key; b.dataset.val = val;
+      const sync = () => { for (const x of grp.querySelectorAll('button')) { const on = String(sim[key]) === x.dataset.val; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); } };
+      b.onclick = () => { sim[key] = key === 'turns' ? Number(val) : val; sync(); placeMagnet(false); }; grp.appendChild(b); setTimeout(sync);
+    }
+    ctrls.appendChild(grp);
+  };
+  mk('Vueltas', [['10', '10'], ['50', '50'], ['100', '100']], 'turns');
+  mk('Imán', [['debil', 'Débil'], ['fuerte', 'Fuerte']], 'strength');
+}
+function buildCrankControls() {
+  const ctrls = $('ctrls');
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'gira'; b.className = 'primary'; b.textContent = '¡Gira! (toquen rápido)';
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); startCrank(); sim.omega = Math.min(14, sim.omega + 3); });
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startCrank(); sim.omega = Math.min(14, sim.omega + 3); } });
+  ctrls.appendChild(b);
+  const r = document.createElement('button'); r.type = 'button'; r.id = 'retry'; r.className = 'hidden'; r.textContent = 'Otra ronda';
+  r.onclick = () => { sim.lit = 0; sim.time = 0; sim.failed = false; r.classList.add('hidden'); setFb(''); };
+  ctrls.appendChild(r);
+}
+$('btn-next').onclick = () => {
+  const L = LEVELS[G.li];
+  if (G.si < L.steps.length - 1) { G.si++; renderStep(); return; }
+  const st = stars(G.li); toast(`${L.name.split(' · ')[0]} completado · ${st} de 3 estrellas`);
+  if (G.li < 2) startLevel(G.li + 1); else finish();
+};
+function stars(li) { const p = G.lv[li] / MAXPTS[li]; return p >= 0.9 ? 3 : p >= 0.6 ? 2 : 1; }
+const STAR = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="${on ? '#f4b63f' : '#d4dde5'}" stroke="#1F3A5F" stroke-width="1.2"/></svg>`;
+
+// ---------- bucle ----------
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!$('screen-game').classList.contains('hidden')) {
+    const s = cur();
+    if (sim.scene === 'coil') { stepCoil(dt); drawCoilScene(); } else { stepCrank(dt); drawRefuge(); }
+    if (!G.solved && (s.type === 'do' || s.type === 'ch') && s.check && s.check()) solveAction(s.ok);
+    if (s.type === 'crank' && !G.solved) {
+      if (sim.done3) solveAction(s.ok);
+      else if (sim.failed && $('retry').classList.contains('hidden')) {
+        G.tries = 1; setFb(`Lograron ${sim.lit.toFixed(1)} s de luz. El foco se apaga cuando dejan de girar. ¡Otra ronda!`, 'info'); $('retry').classList.remove('hidden');
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+// ---------- final y tarjeta ----------
+const TOTAL = MAXPTS.reduce((a, b) => a + b, 0);
+function finish() {
+  saveBest(G.score);
+  $('hlvl').textContent = 'Resultado';
+  $('end-score').textContent = G.score; $('end-max').textContent = `de ${TOTAL} puntos`;
+  $('end-stars').innerHTML = LEVELS.map((L, i) => `<div class="starrow"><span>${L.name.replace(' · ', ': ')}</span><span aria-label="${stars(i)} de 3 estrellas">${[0, 1, 2].map((k) => STAR(k < stars(i))).join('')}</span></div>`).join('');
+  $('end-best').textContent = `Tu mejor puntaje en este celular: ${best()}`;
+  $('model').classList.add('hidden'); $('cardimg').classList.add('hidden'); $('share-row').classList.add('hidden');
+  show('screen-end');
+}
+$('btn-model').onclick = () => $('model').classList.toggle('hidden');
+let cardBlob = null;
+function drawStar(c, x, y, r, on) {
+  c.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * 0.45 : r, a = -Math.PI / 2 + k * Math.PI / 5; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  c.closePath(); c.fillStyle = on ? '#f4b63f' : '#d4dde5'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#1F3A5F'; c.stroke();
+}
+async function makeCard() {
+  try { await document.fonts.load('600 40px Atkinson'); } catch (e) {}
+  const W = 1080, H = 1350, k = document.createElement('canvas'); k.width = W; k.height = H; const c = k.getContext('2d');
+  const F = (s) => `600 ${s}px Atkinson, system-ui, sans-serif`;
+  c.fillStyle = '#E6F6EE'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#1F3A5F'; c.fillRect(0, 0, W, 250);
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = F(72); c.fillText('Dínamo del Eco-refugio', W / 2, 120);
+  c.font = F(38); c.fillStyle = '#cfe3f5'; c.fillText('Inducción electromagnética · Faraday 1831', W / 2, 190);
+  const nick = ($('apodo').value || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16) || 'Pareja de Faraday';
+  c.fillStyle = '#1F3A5F'; c.font = F(64); c.fillText(nick, W / 2, 370);
+  c.font = '700 190px system-ui, Roboto, sans-serif'; c.fillText(String(G.score), W / 2, 590);
+  c.font = F(42); c.fillStyle = '#3b5671'; c.fillText(`de ${TOTAL} puntos`, W / 2, 660);
+  const names = ['La aguja detective', 'Más corriente', 'Apagón en el Eco-refugio'];
+  names.forEach((n, i) => {
+    const y = 770 + i * 120; c.fillStyle = '#fff'; c.beginPath(); c.roundRect ? c.roundRect(90, y - 50, W - 180, 100, 24) : c.rect(90, y - 50, W - 180, 100); c.fill();
+    c.fillStyle = '#1F3A5F'; c.textAlign = 'left'; c.font = F(38); c.fillText(`${i + 1}. ${n}`, 130, y + 14);
+    for (let s = 0; s < 3; s++) drawStar(c, W - 290 + s * 75, y, 30, s < stars(i));
+  });
+  c.textAlign = 'center'; c.fillStyle = '#1F3A5F'; c.font = F(40);
+  c.fillText('Del Átomo al Universo · Prepa 42', W / 2, 1180);
+  c.font = F(36); c.fillStyle = '#3b5671';
+  c.fillText(new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1240);
+  c.font = F(30); c.fillText('Un imán en movimiento produce corriente.', W / 2, 1300);
+  return new Promise((res) => k.toBlob((b) => res(b), 'image/png'));
+}
+$('btn-card').onclick = async () => {
+  cardBlob = await makeCard(); if (!cardBlob) return;
+  const img = $('cardimg'); if (img.src) URL.revokeObjectURL(img.src);
+  img.src = URL.createObjectURL(cardBlob); img.classList.remove('hidden'); $('share-row').classList.remove('hidden');
+  const file = new File([cardBlob], 'logro-eco-refugio.png', { type: 'image/png' });
+  const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  $('btn-share').classList.toggle('hidden', !can);
+};
+$('btn-share').onclick = async () => {
+  if (!cardBlob) return;
+  const file = new File([cardBlob], 'logro-eco-refugio.png', { type: 'image/png' });
+  try { await navigator.share({ files: [file], title: 'Dínamo del Eco-refugio', text: `¡Logramos ${G.score} puntos encendiendo el Eco-refugio!` }); }
+  catch (e) { if (e && e.name !== 'AbortError') toast('No se pudo compartir; usen «Descargar imagen».'); }
+};
+$('btn-dl').onclick = () => {
+  if (!cardBlob) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(cardBlob); a.download = 'logro-eco-refugio.png';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+};
+function start() {
+  G.score = 0; G.lv = [0, 0, 0]; $('hpts').textContent = 'Puntaje 0'; $('hpts').classList.remove('hidden');
+  show('screen-game'); resize(); startLevel(0);
+}
+$('btn-play').onclick = start;
+$('btn-again').onclick = start;
+const b0 = best(); $('best-start').textContent = b0 ? `Tu mejor puntaje en este celular: ${b0}` : '';
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
