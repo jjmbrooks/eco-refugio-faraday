@@ -20,7 +20,7 @@ Cada respuesta equivocada explica en una frase por qué no es correcta. Al termi
 ## Privacidad
 - Sin registro y sin rastreo.
 - No hace llamadas a internet después de cargar.
-- El nombre solo se usa para dibujar la tarjeta en el celular y se recuerda ahí mismo para la próxima vez (`localStorage`): no se envía a ningún lado.
+- El nombre solo se usa para dibujar la tarjeta en el celular; no se guarda ni se envía a ningún lado.
 - El mejor puntaje se guarda solo en ese celular (`localStorage`).
 
 ## Créditos y origen de los recursos

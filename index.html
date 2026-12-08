@@ -717,10 +717,9 @@ $('btn-dl').onclick = () => {
 const NAME_KEY = 'ecoRefugioFaraday.names';
 function cleanName(v) { return String(v || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32); }
 function playerName() { return cleanName($('nombres').value); }
-try { $('nombres').value = cleanName(localStorage.getItem(NAME_KEY)); } catch (e) {}
-$('nombres').addEventListener('change', () => { try { localStorage.setItem(NAME_KEY, playerName()); } catch (e) {} });
+// Los celulares pasan de pareja en pareja: el nombre no se guarda; se borra la clave anterior.
+try { localStorage.removeItem(NAME_KEY); } catch (e) {}
 function start() {
-  try { localStorage.setItem(NAME_KEY, playerName()); } catch (e) {}
   G.score = 0; G.lv = [0, 0, 0]; $('hpts').textContent = 'Puntaje 0'; $('hpts').classList.remove('hidden');
   show('screen-game'); resize(); startLevel(0);
 }
