@@ -724,7 +724,17 @@ function start() {
   show('screen-game'); resize(); startLevel(0);
 }
 $('btn-play').onclick = start;
-$('btn-again').onclick = start;
+$('btn-again').onclick = () => {
+  // Vuelve al inicio con el campo de nombre vacío: el celular pasa de pareja en pareja.
+  $('nombres').value = '';
+  G.score = 0; G.lv = [0, 0, 0]; $('hpts').textContent = 'Puntaje 0'; $('hpts').classList.add('hidden');
+  $('hlvl').textContent = 'Eco-refugio'; sim.demo = null;
+  cardBlob = null;
+  const img = $('cardimg'); if (img.src) { URL.revokeObjectURL(img.src); img.removeAttribute('src'); }
+  img.classList.add('hidden'); $('share-row').classList.add('hidden'); $('model').classList.add('hidden');
+  const bb = best(); $('best-start').textContent = bb ? `Tu mejor puntaje en este celular: ${bb}` : '';
+  show('screen-start');
+};
 const b0 = best(); $('best-start').textContent = b0 ? `Tu mejor puntaje en este celular: ${b0}` : '';
 requestAnimationFrame(loop);
 })();
