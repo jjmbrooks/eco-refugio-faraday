@@ -56,7 +56,14 @@ p{font-size:17px;line-height:1.4;margin:0}
 .stars{display:flex;flex-direction:column;gap:6px}
 .starrow{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px}
 .starrow svg{width:26px;height:26px}
-.score{font-family:system-ui,Roboto,sans-serif;font-size:40px;color:var(--navy);line-height:1}
+.score{font-family:system-ui,Roboto,sans-serif;font-size:18px;color:var(--navy);line-height:1}
+.scoreline{font-size:15px}
+h1.win{font-size:38px;text-align:center;background:var(--navy);color:#fff;border-radius:18px;padding:18px 12px;margin:0}
+#screen-end .starrow{font-size:18px;padding:12px 14px;border:2px solid var(--line)}
+#screen-end .starrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+#screen-end .starrow .st{display:flex;gap:4px;grid-column:2;grid-row:1/3;align-self:center}
+#screen-end .starrow .cnt{font-size:15px;color:#3b5671}
+#screen-end .starrow svg{width:46px;height:46px}
 .ticket{background:#fff8e1;border:2px dashed #c79a2b;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .ticket .blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink)}
 .model{background:var(--okbg);color:var(--ok);padding:10px;border-radius:10px;font-size:16px}
@@ -74,7 +81,7 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 <header id="top">
   <span class="lvl" id="hlvl">Eco-refugio</span>
   <span class="pts hidden" id="hpts" aria-live="polite">Puntaje 0</span>
-  <button id="snd" type="button" aria-pressed="true">Sonido: sí</button>
+  <button id="snd" type="button" aria-pressed="false">Sonido: no</button>
 </header>
 
 <section class="screen" id="screen-start">
@@ -102,15 +109,15 @@ input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid 
 </section>
 
 <section class="screen hidden" id="screen-end">
-  <h1>¡El Eco-refugio tiene luz!</h1>
-  <div><span class="score" id="end-score"></span> <span class="sub" id="end-max"></span></div>
+  <h1 class="win">¡El Eco-refugio tiene luz!</h1>
   <div class="stars" id="end-stars"></div>
+  <div class="scoreline"><span class="sub">Puntaje</span> <span class="score" id="end-score"></span> <span class="sub" id="end-max"></span></div>
   <p class="note" id="end-best"></p>
   <div class="ticket">
     <h2>Ticket de salida</h2>
-    <p class="note">Escríbanlo en el cuaderno con sus palabras.</p>
     <p>«Un imán produce corriente en una bobina solo cuando <span class="blank">&nbsp;</span>. El dínamo de una bicicleta funciona porque <span class="blank">&nbsp;</span>.»</p>
-    <button type="button" id="btn-model">Ver respuesta modelo</button>
+    <p class="note">Primero escríbanlo en su cuaderno; después compárenlo con el modelo.</p>
+    <button type="button" id="btn-model">¿Ya lo escribieron? Ver modelo</button>
     <p class="model hidden" id="model">«…cuando se mueve. El dínamo funciona porque, al pedalear, un imán gira dentro de una bobina y aparece corriente.»</p>
     <p><b>Para el 7 de enero:</b> ¿Cómo harías un generador para el Eco-refugio?</p>
   </div>
@@ -140,7 +147,7 @@ const BEST_KEY = 'ecoRefugioFaraday.best';
 const C = { mint:'#E6F6EE', navy:'#1F3A5F', copper:'#b8662e', red:'#d64b3a', blue:'#3d6fb6', sun:'#f4b63f', ink:'#16263d', grass:'#cfeedd' };
 
 // ---------- sonido (Web Audio, sin archivos) ----------
-let sound = true, actx = null;
+let sound = false, actx = null;
 function beep(freqs, dur = 0.12, type = 'sine', vol = 0.08) {
   if (!sound) return;
   try {
@@ -173,7 +180,7 @@ const LED_THR = [0.08, 0.38, 0.7];
 const sim = {
   scene: 'coil', w: 360, h: 360, cover: false, locked: false,
   mx: 0, F: 0, Fprev: 0, I: 0, needle: 0, nv: 0, leds: [0, 0, 0], peakRight: 0, peakLeft: 0, maxI: 0,
-  turns: 50, strength: 'fuerte', showLeds: false, dragging: false, hint: false,
+  turns: 50, strength: 'fuerte', showLeds: false, dragging: false, hint: false, plainLabel: true, demo: null,
   // nivel 3
   theta: 0, omega: 0, crankDrag: false, lastAng: 0, bright: 0, lit: 0, time: 0, running: false, failed: false, done3: false, rain: []
 };
@@ -203,8 +210,8 @@ function currentNow(dt) {
 function stepCoil(dt) {
   currentNow(dt);
   const target = Math.max(-1, Math.min(1, sim.I * 1.5));
-  if (RM) sim.needle = target;
-  else { sim.nv += ((target - sim.needle) * 120 - sim.nv * 14) * dt; sim.needle += sim.nv * dt; }
+  if (RM) { if (!sim.demo) sim.needle = target; }
+  else { sim.nv += ((target - sim.needle) * 90 - sim.nv * 7) * dt; sim.needle += sim.nv * dt; }
   const a = Math.abs(sim.I);
   sim.maxI = Math.max(sim.maxI, a);
   if (sim.needle > sim.peakRight) sim.peakRight = sim.needle;
@@ -276,8 +283,10 @@ function drawCoilScene() {
   ctx.fillStyle = '#7d8b99'; ctx.beginPath(); ctx.moveTo(0, g.dr * 0.55); ctx.lineTo(6, 0); ctx.lineTo(-6, 0); ctx.fill();
   ctx.restore(); ctx.fillStyle = C.navy; ctx.beginPath(); ctx.arc(g.dx, g.dy, 4, 0, 7); ctx.fill();
   ctx.strokeStyle = C.copper; ctx.lineWidth = 3;
-  for (let k = 0; k < 4; k++) { const yy = g.dy - g.dr * 0.15 + k * 6; ctx.beginPath(); ctx.moveTo(g.dx - g.dr - 6, yy); ctx.lineTo(g.dx + g.dr + 6, yy); ctx.stroke(); }
-  txt('Detector', g.dx, g.dy - g.dr - 14, 15);
+  for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(g.dx, g.dy, g.dr + 4 + k * 4, 0, 7); ctx.stroke(); }
+  txt('Detector', g.dx, g.dy - g.dr - 24, 15);
+  txt('Izq.', g.dx - g.dr - 18, g.dy - g.dr * 0.55, 14, '#3b5671', 'right');
+  txt('Der.', g.dx + g.dr + 18, g.dy - g.dr * 0.55, 14, '#3b5671', 'left');
   const lab = sim.needle > 0.15 ? 'derecha' : sim.needle < -0.15 ? 'izquierda' : 'centro';
   ctx.fillStyle = C.grass; ctx.fillRect(g.dx - 62, g.dy + g.dr + 6, 124, 20); txt('Aguja: ' + lab, g.dx, g.dy + g.dr + 16, 14, '#3b5671');
   if (sim.cover) {
@@ -298,7 +307,7 @@ function drawCoilScene() {
   txt('N', sim.mx + half / 2, g.cy, 17, '#fff'); txt('S', sim.mx + half * 1.5, g.cy, 17, '#fff');
   front();
   txt(`Bobina · ${sim.turns} vueltas`, (g.x0 + g.x1) / 2, g.cy + g.r + 20, 14);
-  txt(strong ? 'Imán fuerte' : 'Imán débil', Math.max(sim.mx + half, g.x1 + 50), g.cy - g.r - 14, 14);
+  txt(sim.plainLabel ? 'Imán' : strong ? 'Imán fuerte' : 'Imán débil', Math.max(sim.mx + half, g.x1 + 50), g.cy - g.r - 14, 14);
   if (sim.hint && !sim.locked) {
     const p = RM ? 0 : Math.sin(performance.now() / 260) * 8;
     ctx.fillStyle = C.navy; ctx.beginPath(); const ax = sim.mx - 10 + p, ay = g.cy + mh;
@@ -351,6 +360,42 @@ function drawRefuge() {
 }
 function crankGeom() { const w = sim.w, h = sim.h; return { cx: 0.78 * w, cy: 0.66 * h, R: Math.min(0.15 * w, 0.17 * h) }; }
 
+
+// ---------- demostración animada (nivel 1) ----------
+// El imán se mueve solo y la aguja reacciona: entra -> un lado; se detiene -> centro; sale -> el otro lado.
+const DEMOS = {
+  inout: [ // [duración s, posición inicial, posición final, texto]
+    [0.9, 0, 1, 'Entra: la aguja va a la derecha'],
+    [1.6, 1, 1, 'Se detiene dentro: la aguja regresa al centro'],
+    [0.9, 1, 0, 'Sale: la aguja va a la izquierda']],
+  out: [
+    [0.9, 1, 0, 'Sale: la aguja va a la izquierda'],
+    [1.3, 0, 0, 'Se detiene fuera: la aguja regresa al centro']]
+};
+function startDemo(kind) {
+  sim.demo = { kind, phases: DEMOS[kind], i: 0, t: 0 };
+  sim.mx = demoX(DEMOS[kind][0][1]); sim.hist = []; sim.I = 0;
+}
+function demoX(f) { const g = geom(); const out = g.restX, inn = g.x0 + 0.01 * sim.w; return out + (inn - out) * f; }
+function stepDemo(dt) {
+  const d = sim.demo; if (!d) return;
+  const ph = d.phases[d.i]; d.t += dt;
+  if (RM) { // sin movimiento: muestra cada caso fijo, uno tras otro
+    sim.mx = demoX(ph[2]); sim.needle = ph[1] === ph[2] ? 0 : ph[2] > ph[1] ? 0.6 : -0.6;
+    if (d.t >= ph[0] + 0.6) { d.i++; d.t = 0; if (d.i >= d.phases.length) sim.demo = null; }
+    return;
+  }
+  const u = Math.min(1, d.t / ph[0]);
+  const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  sim.mx = demoX(ph[1] + (ph[2] - ph[1]) * e);
+  if (d.t >= ph[0]) { d.i++; d.t = 0; if (d.i >= d.phases.length) sim.demo = null; }
+}
+function demoCaption() {
+  const d = sim.demo; if (!d) return;
+  const ph = d.phases[Math.min(d.i, d.phases.length - 1)];
+  ctx.fillStyle = 'rgba(31,58,95,.9)'; rrect(8, sim.h - 40, sim.w - 16, 32, 10); ctx.fill();
+  txt(ph[3], sim.w / 2, sim.h - 24, 15, '#fff');
+}
 // ---------- entrada táctil ----------
 let dragOff = 0;
 cv.addEventListener('pointerdown', (e) => {
@@ -358,7 +403,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (sim.scene === 'coil') {
     if (sim.locked) { toast('Primero elijan su predicción abajo.'); return; }
     const g = geom();
-    if (y > g.cy - g.r * 1.8 && y < g.cy + g.r * 2.2) { sim.dragging = true; dragOff = x - sim.mx; cv.setPointerCapture(e.pointerId); sim.hint = false; }
+    if (y > g.cy - g.r * 1.8 && y < g.cy + g.r * 2.2) { sim.demo = null; sim.dragging = true; dragOff = x - sim.mx; cv.setPointerCapture(e.pointerId); sim.hint = false; }
   } else {
     const g = crankGeom();
     if (Math.hypot(x - g.cx, y - g.cy) < g.R * 1.6) { sim.crankDrag = true; sim.lastAng = Math.atan2(y - g.cy, x - g.cx); sim.lastT = performance.now(); cv.setPointerCapture(e.pointerId); startCrank(); }
@@ -384,13 +429,13 @@ const LEVELS = [
   { name: 'Nivel 1 · La aguja detective', scene: 'coil', setup() { sim.turns = 50; sim.strength = 'fuerte'; sim.showLeds = false; placeMagnet(false); },
     steps: [
       { type: 'do', prompt: 'Arrastra el imán dentro de la bobina y mira la aguja del detector.', hint: true,
-        check: () => sim.F > 0.6 && sim.maxI > 0.15, ok: '¡La aguja se movió! Al entrar el imán, apareció corriente en la bobina.' },
-      { type: 'q', cover: true, prompt: 'Ahora el imán se queda QUIETO dentro de la bobina. ¿Qué hace la aguja?', before() { placeMagnet(true); },
+        check: () => sim.F > 0.6 && sim.maxI > 0.15, ok: '¡Miren la aguja! Al entrar el imán va a un lado y, al detenerse, regresa al centro.' },
+      { type: 'q', cover: true, demo: 'inout', prompt: 'Ahora el imán se queda QUIETO dentro de la bobina. ¿Qué hace la aguja?', before() { placeMagnet(true); },
         opts: [
           ['Regresa al centro: no hay corriente', true, '¡Exacto! Quieto, el campo dentro de la bobina no cambia: no hay corriente. Compruébenlo.'],
           ['Se queda inclinada mientras el imán esté adentro', false, 'Quieto no: el campo no cambia, no hay corriente y la aguja vuelve al centro.'],
           ['Se mueve más, porque el imán tiene electricidad', false, 'El imán no guarda corriente: lo que la produce es su movimiento.']] },
-      { type: 'q', cover: true, prompt: 'Al ENTRAR, la aguja se fue a la derecha. ¿Hacia dónde irá al SALIR el imán?', before() { placeMagnet(true); },
+      { type: 'q', cover: true, demo: 'out', prompt: 'Al ENTRAR, la aguja se fue a la derecha. ¿Hacia dónde irá al SALIR el imán?', before() { placeMagnet(true); },
         opts: [
           ['A la izquierda: la corriente cambia de sentido', true, '¡Sí! Al salir, la corriente va al revés. Sáquenlo y compruébenlo.'],
           ['A la derecha otra vez', false, 'Al salir, el campo cambia al revés: la corriente va en sentido contrario y la aguja, al otro lado.'],
@@ -404,7 +449,7 @@ const LEVELS = [
           ['Porque el imán la jala desde lejos', false, 'A 1 m el imán no la mueve; además, quieto no pasa nada. Lo que llega es la corriente por el cable.'],
           ['Porque la bobina guarda electricidad', false, 'La bobina no guarda nada: solo hay corriente mientras el imán se mueve.']] }
     ] },
-  { name: 'Nivel 2 · Más corriente', scene: 'coil', setup() { sim.turns = 10; sim.strength = 'debil'; sim.showLeds = true; placeMagnet(false); sim.leds = [0, 0, 0]; },
+  { name: 'Nivel 2 · Más corriente', scene: 'coil', setup() { sim.plainLabel = false; sim.turns = 10; sim.strength = 'debil'; sim.showLeds = true; placeMagnet(false); sim.leds = [0, 0, 0]; },
     steps: [
       { type: 'ch', controls: 'coil', prompt: 'Reto: enciendan los 3 focos LED. Pueden cambiar las vueltas y el imán.', before() { sim.maxI = 0; sim.tries2 = 0; },
         check: () => sim.leds[2] >= 1, ok: '¡3 focos! Se necesitó rapidez, más vueltas y un imán fuerte.' },
@@ -459,7 +504,7 @@ function startLevel(li) {
 }
 function renderStep() {
   const s = cur(); G.tries = 0; G.solved = false;
-  sim.cover = !!s.cover; sim.locked = !!s.cover; sim.hint = !!s.hint;
+  sim.cover = !!s.cover; sim.locked = !!s.cover; sim.hint = !!s.hint; sim.demo = null;
   if (s.before) s.before();
   $('prompt').textContent = s.prompt; setFb(''); $('btn-next').classList.add('hidden');
   const opts = $('opts'); opts.innerHTML = '';
@@ -476,16 +521,19 @@ function renderStep() {
 function answer(btn, right, why) {
   if (G.solved) return;
   if (right) {
-    G.solved = true; award(G.tries === 0 ? 100 : G.tries === 1 ? 50 : 0);
+    G.solved = true;
+    const pts = G.tries === 0 ? 100 : G.tries === 1 ? 50 : 0;
+    award(G.li === 0 ? (G.tries === 0 ? 100 : 0) : pts); // Nivel 1: solo cuenta el primer intento
     btn.classList.add('right'); for (const b of $('opts').children) b.disabled = true; btn.disabled = false;
     setFb(why, 'ok'); sOk(); sim.cover = false; sim.locked = false; $('btn-next').classList.remove('hidden');
+    if (cur().demo) startDemo(cur().demo);
   } else {
     G.tries++; btn.classList.add('wrong'); btn.disabled = true; setFb(why, 'bad'); sBad();
   }
 }
 function solveAction(msg) {
   if (G.solved) return; G.solved = true;
-  if (cur().type !== 'do') award(G.tries === 0 ? 100 : 50);
+  if (cur().type !== 'do') award(G.li === 0 && G.tries > 0 ? 0 : G.tries === 0 ? 100 : 50);
   setFb(msg, 'ok'); sOk(); $('btn-next').classList.remove('hidden');
 }
 function buildCoilControls() {
@@ -528,7 +576,7 @@ function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (!$('screen-game').classList.contains('hidden')) {
     const s = cur();
-    if (sim.scene === 'coil') { stepCoil(dt); drawCoilScene(); } else { stepCrank(dt); drawRefuge(); }
+    if (sim.scene === 'coil') { stepDemo(dt); stepCoil(dt); drawCoilScene(); demoCaption(); } else { stepCrank(dt); drawRefuge(); }
     if (!G.solved && (s.type === 'do' || s.type === 'ch') && s.check && s.check()) solveAction(s.ok);
     if (s.type === 'crank' && !G.solved) {
       if (sim.done3) solveAction(s.ok);
@@ -546,7 +594,7 @@ function finish() {
   saveBest(G.score);
   $('hlvl').textContent = 'Resultado';
   $('end-score').textContent = G.score; $('end-max').textContent = `de ${TOTAL} puntos`;
-  $('end-stars').innerHTML = LEVELS.map((L, i) => `<div class="starrow"><span>${L.name.replace(' · ', ': ')}</span><span aria-label="${stars(i)} de 3 estrellas">${[0, 1, 2].map((k) => STAR(k < stars(i))).join('')}</span></div>`).join('');
+  $('end-stars').innerHTML = LEVELS.map((L, i) => `<div class="starrow"><span>${L.name.replace(' · ', ': ')}</span><span class="st">${[0, 1, 2].map((k) => STAR(k < stars(i))).join('')}</span><span class="cnt" aria-label="${stars(i)} de 3 estrellas">${stars(i)} de 3</span></div>`).join('');
   $('end-best').textContent = `Tu mejor puntaje en este celular: ${best()}`;
   $('model').classList.add('hidden'); $('cardimg').classList.add('hidden'); $('share-row').classList.add('hidden');
   show('screen-end');
@@ -566,20 +614,28 @@ async function makeCard() {
   c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = F(72); c.fillText('Dínamo del Eco-refugio', W / 2, 120);
   c.font = F(38); c.fillStyle = '#cfe3f5'; c.fillText('Inducción electromagnética · Faraday 1831', W / 2, 190);
   const nick = ($('apodo').value || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16) || 'Pareja de Faraday';
-  c.fillStyle = '#1F3A5F'; c.font = F(64); c.fillText(nick, W / 2, 370);
-  c.font = '700 190px system-ui, Roboto, sans-serif'; c.fillText(String(G.score), W / 2, 590);
-  c.font = F(42); c.fillStyle = '#3b5671'; c.fillText(`de ${TOTAL} puntos`, W / 2, 660);
+  c.textAlign = 'center';
+  c.fillStyle = '#3b5671'; c.font = F(40); c.fillText(nick, W / 2, 315);
+  // mensaje principal, destacado
+  c.fillStyle = '#1F3A5F'; c.beginPath(); c.roundRect ? c.roundRect(60, 360, W - 120, 170, 36) : c.rect(60, 360, W - 120, 170); c.fill();
+  c.fillStyle = '#f4b63f'; c.font = F(76); c.fillText('¡El Eco-refugio', W / 2, 425);
+  c.fillText('tiene luz!', W / 2, 495);
+  // estrellas por nivel, grandes
   const names = ['La aguja detective', 'Más corriente', 'Apagón en el Eco-refugio'];
   names.forEach((n, i) => {
-    const y = 770 + i * 120; c.fillStyle = '#fff'; c.beginPath(); c.roundRect ? c.roundRect(90, y - 50, W - 180, 100, 24) : c.rect(90, y - 50, W - 180, 100); c.fill();
-    c.fillStyle = '#1F3A5F'; c.textAlign = 'left'; c.font = F(38); c.fillText(`${i + 1}. ${n}`, 130, y + 14);
-    for (let s = 0; s < 3; s++) drawStar(c, W - 290 + s * 75, y, 30, s < stars(i));
+    const y = 640 + i * 175;
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect ? c.roundRect(60, y - 78, W - 120, 156, 30) : c.rect(60, y - 78, W - 120, 156); c.fill();
+    c.lineWidth = 4; c.strokeStyle = '#b9d9c8'; c.stroke();
+    c.fillStyle = '#1F3A5F'; c.textAlign = 'left'; c.font = F(44); c.fillText(`${i + 1}. ${n}`, 100, y - 28);
+    for (let s = 0; s < 3; s++) drawStar(c, W - 380 + s * 120, y + 32, 48, s < stars(i));
   });
-  c.textAlign = 'center'; c.fillStyle = '#1F3A5F'; c.font = F(40);
-  c.fillText('Del Átomo al Universo · Prepa 42', W / 2, 1180);
-  c.font = F(36); c.fillStyle = '#3b5671';
-  c.fillText(new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1240);
-  c.font = F(30); c.fillText('Un imán en movimiento produce corriente.', W / 2, 1300);
+  c.textAlign = 'center'; c.fillStyle = '#3b5671'; c.font = F(40);
+  c.fillText('Del Átomo al Universo · Prepa 42', W / 2, 1200);
+  c.font = F(34);
+  c.fillText(new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1252);
+  // puntaje pequeño y secundario
+  c.font = F(30); c.fillStyle = '#5b7089';
+  c.fillText(`Puntaje: ${G.score} de ${TOTAL}   ·   Un imán en movimiento produce corriente.`, W / 2, 1305);
   return new Promise((res) => k.toBlob((b) => res(b), 'image/png'));
 }
 $('btn-card').onclick = async () => {
